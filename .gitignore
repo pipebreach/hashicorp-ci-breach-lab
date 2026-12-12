@@ -1,0 +1,2 @@
+# Lab B throwaway keyring and build artifacts — never commit these.
+labs/02-signature-trust/build/
