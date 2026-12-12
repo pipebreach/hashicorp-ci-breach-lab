@@ -3,10 +3,12 @@
 ## What this shows
 
 GitHub Actions masks **registered secret values** in job logs: print a secret and
-you see `***`. The masking matches the exact string. Encode the secret first —
-base64, hex, reverse it — and the transformed bytes are not the registered string,
-so they appear in the log in the clear. Anyone who can read the log recovers the
-secret off-platform.
+you see `***`. But masking is string matching. Encode the secret first and the
+transformed bytes are no longer the registered string. GitHub has hardened one
+case — it now also masks the **base64** form — yet it cannot chase every
+transform: **hex**, **reversal**, gzip, XOR, chunking, and so on still print in the
+clear and round-trip back to the secret off-platform. (Run the lab and you will
+see `base64` come back as `***` while `hex` and `reversed` print in full.)
 
 In the December 2026 HashiCorp incident, this is how credentials reportedly left
 CI: workflows pushed to the repositories printed secrets **encoded** so the masking
@@ -30,10 +32,11 @@ gh run watch
 ```
 
 In the **Baseline** step the value shows as `***`. In the **Bypass** step the
-encoded forms print in full. Decode one locally to confirm the round-trip:
+`base64` form is also masked, but `hex` and `reversed` print in full. Decode the
+hex locally to confirm the round-trip:
 
 ```bash
-echo 'cGJfZGVtb19ub3QtYS1yZWFsLXNlY3JldF8weERFQURCRUVG' | base64 -d
+echo '70625f64656d6f5f6e6f742d612d7265616c2d7365637265745f30784445414442454546' | xxd -r -p; echo
 ```
 
 ## Why masking cannot fix this

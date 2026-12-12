@@ -47,8 +47,9 @@ jobs:
           echo "reversed:"
           printf '%s' "$SECRET" | rev
           echo
-          echo "GitHub masks the exact secret string, not arbitrary transforms of it."
-          echo "Each line above round-trips back to the secret once it is off-platform."
+          echo "GitHub masks the exact secret AND its base64 form (both show *** above),"
+          echo "but not hex, reversal, or other transforms. Those print in full and"
+          echo "round-trip back to the secret once the log is read off-platform."
 
       - name: What the real incident did differently
         run: |
