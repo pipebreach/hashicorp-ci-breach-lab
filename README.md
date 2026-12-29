@@ -6,9 +6,9 @@ see each one work instead of taking a headline's word for it.
 
 It accompanies a two-part write-up on [pipebreach](https://pipebreach.com):
 
-- **Part 1 — the anatomy:** how secrets were pulled out of CI past GitHub's log
+- **[Part 1](https://pipebreach.com/posts/hashicorp-ci-breach-part1/), the anatomy:** how secrets were pulled out of CI past GitHub's log
   masking → **Lab A**.
-- **Part 2 — the trust model:** what a stolen signing key does and does not buy an
+- **[Part 2](https://pipebreach.com/posts/hashicorp-ci-breach-part2/), the trust model:** what a stolen signing key does and does not buy an
   attacker → **Lab B**.
 
 ## Safety and scope
@@ -54,3 +54,7 @@ Requires `gpg`, `shasum` and `tar`. See [`labs/02-signature-trust/README.md`](la
 
 Educational security research. No warranty. The authors are not responsible for
 misuse. Nothing here is a working attack against any third party.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
